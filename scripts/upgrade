@@ -35,9 +35,8 @@ ynh_script_progression "Installing Python dependencies in venv..."
 pushd $install_dir
     ynh_safe_rm venv
     python3 -m venv venv
-    venv/bin/pip install --upgrade pip
-    venv/bin/pip install --upgrade pyyaml
-    venv/bin/pip install --pre pyload-ng[all]
+    venv/bin/pip install --upgrade pip pyyaml
+    venv/bin/pip install --pre pyload-ng[all]=="$(ynh_app_upstream_version)"
 popd
 
 #=================================================
@@ -45,7 +44,7 @@ popd
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
 
-ynh_systemctl --service=$app --action="start"  --wait_until="Proxy listening"
+ynh_systemctl --service=$app --action="start"  --wait_until="pyLoad is up and running"
 
 #=================================================
 # END OF SCRIPT
