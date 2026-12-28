@@ -7,7 +7,7 @@ name = "pyLoad"
 description.en = "Download Manager"
 description.fr = "Gestionnaire de téléchargement"
 
-version = "0.4.20~ynh5"
+version = "0.5.0b3.dev102~ynh1"
 
 maintainers = []
 
@@ -40,6 +40,17 @@ ram.runtime = "50M"
     default = "visitors"
 
 [resources]
+
+    [resources.sources]
+
+    # Only used for auto-updater
+    [resources.sources.main]
+    url = "https://github.com/pyload/pyload/archive/refs/tags/v0.4.20.tar.gz"
+    sha256 = "438f9a2fc8ecb13b75f55b00192a2192c96a0a08ec1ae842cea17c7c49aab500"
+    prefetch = false
+    autoupdate.strategy = "latest_github_release"
+
+
     [resources.system_user]
 
     [resources.install_dir]
