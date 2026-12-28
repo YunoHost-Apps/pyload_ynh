@@ -41,7 +41,7 @@ yunohost service add $app --log="/var/log/$app/$app.log"
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
 
-ynh_systemctl --service=$app --action="start"  --wait_until="Proxy listening"
+ynh_systemctl --service=$app --action="start"  --wait_until="pyLoad is up and running"
 
 ynh_systemctl --service=nginx --action=reload
 
